@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTU Result Automation</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<aside class="rail">
+  <div class="brand">
+    <img src="/icon.svg" alt="" width="36" height="36">
+    <span>VTU Result Automation</span>
+  </div>
+  <nav aria-label="Steps">
+    <ol id="steps">
+      <li><button type="button" data-view="exam">Exam</button></li>
+      <li><button type="button" data-view="students">Students</button></li>
+      <li><button type="button" data-view="fetch">Results</button></li>
+      <li><button type="button" data-view="subjects">Subjects</button></li>
+      <li><button type="button" data-view="download">Download</button></li>
+    </ol>
+  </nav>
+  <p class="credit">Made by <a href="https://github.com/chiragshetty6" target="_blank" rel="noopener">Chirag Shetty</a></p>
+</aside>
+
+<main>
+  <p id="message" role="status" hidden></p>
+
+  <section id="view-exam" hidden>
+    <h1>Which exam are these results for?</h1>
+    <p class="lead">Subjects are read from the results, so there is nothing to type for them here.</p>
+    <form id="exam-form">
+      <label class="wide">Exam path
+        <input name="examPath" required pattern="[A-Za-z0-9_\-]+" autocomplete="off" spellcheck="false">
+        <small>The folder in the address: results.vtu.ac.in/<b>this part</b>/index.php</small>
+      </label>
+      <label class="wide">College name <input name="collegeName"></label>
+      <label>Batch <input name="batchName" placeholder="Fourth year B.E. ISE"></label>
+      <label>Semester <input name="semLabel" placeholder="Filled from the results if left empty"></label>
+      <label class="wide">Exam title <input name="examName" placeholder="Dec/Jan examination results"></label>
+      <div class="actions wide"><button class="primary">Save and add students</button></div>
+    </form>
+  </section>
+
+  <section id="view-students" hidden>
+    <h1>Add the students</h1>
+    <p class="lead">Paste USNs, or choose a CSV or text file with them.</p>
+    <textarea id="usn-text" rows="8" aria-label="USNs" spellcheck="false" placeholder="One per line, or separated by commas"></textarea>
+    <div class="actions">
+      <label class="button">Choose file <input type="file" id="usn-file" accept=".csv,.txt" hidden></label>
+      <span id="usn-count" class="muted"></span>
+      <button type="button" class="primary push" id="start">Start fetching</button>
+    </div>
+  </section>
+
+  <section id="view-fetch" hidden>
+    <h1 id="fetch-title">Fetch results</h1>
+    <div class="meter"><i id="meter-fill"></i></div>
+    <p id="fetch-count" class="muted"></p>
+
+    <form id="captcha-form" class="stage">
+      <div class="usn" id="current-usn"></div>
+      <div class="captcha-image"><img id="captcha-img" alt="CAPTCHA from the VTU site"><span id="captcha-wait">Loading image</span></div>
+      <input id="code" aria-label="Characters in the image" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="actions">
+        <label class="check"><input type="checkbox" id="auto-send" checked> Send after 6 characters</label>
+        <button type="button" class="push" id="refresh">New image <kbd>Esc</kbd></button>
+        <button type="button" id="skip">Skip student</button>
+        <button class="primary">Send <kbd>Enter</kbd></button>
+      </div>
+    </form>
+
+    <div id="fetch-done" class="actions" hidden>
+      <button type="button" class="primary" data-view="subjects">Check subjects</button>
+    </div>
+
+    <ul id="seats" aria-label="Students"></ul>
+  </section>
+
+  <section id="view-subjects" hidden>
+    <h1>Check the subjects</h1>
+    <p class="lead" id="subjects-lead"></p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th><span class="sr">Select</span></th><th>Code</th><th>Subject</th><th>Students</th><th>Credits</th><th>CIE max</th><th>SEE max</th></tr></thead>
+        <tbody id="subject-rows"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" id="combine">Combine selected into one column</button>
+      <button type="button" id="remove">Leave out selected</button>
+      <button type="button" id="reset">Start over from results</button>
+      <label class="button">Fill from earlier Excel <input type="file" id="import-file" accept=".xlsx" hidden></label>
+    </div>
+    <div class="actions"><button type="button" class="primary push" id="create">Create Excel register</button></div>
+  </section>
+
+  <section id="view-download" hidden>
+    <h1>Your register is ready</h1>
+    <p class="lead" id="file-info">Create the register on the Subjects step first.</p>
+    <div class="actions">
+      <a class="button primary" id="download" href="/api/excel/download" hidden>Download Excel</a>
+      <button type="button" data-view="subjects">Change subjects</button>
+    </div>
+    <p class="muted">Results stay on this computer so a second run is quicker. <button type="button" class="link" id="clear-cache">Delete saved results</button></p>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
