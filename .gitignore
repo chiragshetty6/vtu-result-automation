@@ -1,0 +1,9 @@
+node_modules/
+dist/
+output/
+logs/
+cache/
+config.json
+credits.json
+*.xlsx
+*.csv
