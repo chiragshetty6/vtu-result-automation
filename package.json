@@ -3,7 +3,6 @@
   "version": "2.0.0",
   "description": "Collects VTU exam results for a class and builds the marks register in Excel",
   "author": "Chirag Shetty (https://github.com/chiragshetty6)",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chiragshetty6/vtu-result-automation.git"
