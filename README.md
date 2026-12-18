@@ -52,6 +52,3 @@ The register holds students' names and marks. The app only answers on this compu
 
 `npm test` runs the whole flow against a stand-in portal with made-up students (`test/mock-vtu.js`).
 
-## License
-
-MIT. See [LICENSE](LICENSE).
